@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kredi Yükle - MonsterMC</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.kredi-wrap {
+    margin-top: 80px;
+    min-height: calc(100vh - 80px);
+    padding: 40px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.kredi-wrap h1 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+}
+.kredi-wrap .sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+}
+.kredi-balance {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.kredi-balance .label {
+    color: var(--muted);
+    font-size: 13px;
+}
+.kredi-balance .amount {
+    font-size: 28px;
+    font-weight: 900;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.paket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+}
+.paket {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, transform .15s, box-shadow .2s;
+    user-select: none;
+}
+.paket:hover {
+    border-color: var(--border2);
+    transform: translateY(-3px);
+    box-shadow: var(--glow);
+}
+.paket.selected {
+    border-color: var(--accent);
+    box-shadow: var(--glow);
+}
+.paket .kr {
+    font-size: 26px;
+    font-weight: 900;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+.paket .tl {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+}
+.paket .bonus {
+    display: inline-block;
+    background: rgba(74,222,128,0.15);
+    color: #4ade80;
+    border: 1px solid rgba(74,222,128,0.25);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 4px;
+}
+.ozel-miktar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+}
+.ozel-miktar h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.ozel-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.ozel-row input {
+    width: 160px;
+    flex-shrink: 0;
+}
+.ozel-row .tl-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+.odeme-yontem {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+}
+.odeme-yontem h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+.yontem-grid {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.yontem {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: border-color .2s;
+    user-select: none;
+}
+.yontem:hover { border-color: var(--border2); }
+.yontem.selected { border-color: var(--accent); background: rgba(147,51,234,0.08); }
+.yontem .icon { font-size: 22px; }
+.ozet-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+.ozet-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+}
+.ozet-row:last-child { border-bottom: none; }
+.ozet-row .key { color: var(--muted); }
+.ozet-row .val { font-weight: 700; }
+.yukle-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 800;
+    background: var(--grad);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(147,51,234,0.35);
+    transition: opacity .2s, transform .15s;
+}
+.yukle-btn:hover { opacity: .88; transform: translateY(-1px); }
+.yukle-btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.info-note {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+.paytr-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+.paytr-modal-overlay.open { display: flex; }
+.paytr-modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 0;
+    width: 480px;
+    max-width: 96vw;
+    overflow: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+}
+.paytr-modal-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+.paytr-close {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+}
+.paytr-close:hover { color: #fff; }
+#paytr-iframe-wrap { width: 100%; min-height: 480px; }
+#paytr-iframe-wrap iframe { width: 100%; border: none; min-height: 480px; display: block; }
+</style>
+</head>
+<body onload="protect(); initNavbar(); initKrediPage();">
+
+<nav>
+    <h2>MONSTER<span>MC</span></h2>
+    <div class="nav-right">
+        <div class="nav-links">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="market.html">Mağaza</a>
+            <a href="forum.html">Yetkili Başvuru</a>
+            <a href="updates.html">Güncellemeler</a>
+            <a href="support.html">Destek</a>
+            <a href="applications.html" data-perm="applications:manage" style="display:none">Başvurular</a>
+        </div>
+        <div id="nav-auth"></div>
+    </div>
+</nav>
+
+<div class="kredi-wrap">
+    <h1>Kredi Yükle</h1>
+    <p class="sub">Hesabına kredi yükle, mağazadan dilediğin ürünü satın al.</p>
+
+    <div class="kredi-balance">
+        <div>
+            <div class="label">Mevcut bakiyen</div>
+            <div class="amount" id="kry_balance">0.00 kredi</div>
+        </div>
+    </div>
+
+    <div class="paket-grid" id="kry_paketler"></div>
+
+    <div class="ozel-miktar">
+        <h3>Özel miktar gir</h3>
+        <div class="ozel-row">
+            <input type="number" id="kry_ozel" min="10" max="9999" step="1" placeholder="Miktar (TL)">
+            <span class="tl-label">TL = <b id="kry_ozel_kr">0</b> kredi</span>
+            <button class="btn secondary" onclick="secOzelMiktar()">Seç</button>
+        </div>
+    </div>
+
+    <div class="odeme-yontem">
+        <h3>Ödeme yöntemi</h3>
+        <div class="yontem-grid">
+            <div class="yontem selected" id="yontem_paytr" onclick="secYontem('paytr')">
+                <span class="icon">💳</span> PayTR (Kredi/Banka Kartı)
+            </div>
+        </div>
+    </div>
+
+    <div class="ozet-box">
+        <div class="ozet-row"><span class="key">Seçilen miktar</span><span class="val" id="kry_ozet_miktar">—</span></div>
+        <div class="ozet-row"><span class="key">Eklenecek kredi</span><span class="val" id="kry_ozet_kredi">—</span></div>
+        <div class="ozet-row"><span class="key">Ödeme yöntemi</span><span class="val">PayTR</span></div>
+    </div>
+
+    <button class="yukle-btn" id="kry_btn" onclick="baslatOdeme()" disabled>Ödemeye Geç</button>
+    <p class="info-note">Ödeme PayTR altyapısı üzerinden güvenli şekilde işlenir.<br>Kredi kartı bilgilerin hiçbir zaman sunucularımızda saklanmaz.</p>
+</div>
+
+<!-- PayTR Modal -->
+<div class="paytr-modal-overlay" id="paytr_overlay">
+    <div class="paytr-modal">
+        <div class="paytr-modal-head">
+            <span>Güvenli Ödeme</span>
+            <button class="paytr-close" onclick="kapat" PaytrModal()">✕</button>
+        </div>
+        <div id="paytr-iframe-wrap">
+            <p style="padding:40px;text-align:center;color:var(--muted)">Ödeme sayfası yükleniyor...</p>
+        </div>
+    </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script>
+// ── Paket tanımları ────────────────────────────────────────────────────────
+const PAKETLER = [
+    { tl: 10,   kr: 10,   bonus: null },
+    { tl: 25,   kr: 25,   bonus: null },
+    { tl: 50,   kr: 55,   bonus: '+5 bonus' },
+    { tl: 100,  kr: 115,  bonus: '+15 bonus' },
+    { tl: 200,  kr: 240,  bonus: '+40 bonus' },
+    { tl: 500,  kr: 650,  bonus: '+150 bonus' },
+];
+
+let seciliTl = 0;
+let seciliKr = 0;
+let seciliYontem = 'paytr';
+
+function initKrediPage() {
+    const user = getCurrentUser();
+    if (!user) return;
+    const u = withUserDefaults(user);
+    document.getElementById('kry_balance').textContent = u.kredi.toFixed(2) + ' kredi';
+    renderPaketler();
+
+    document.getElementById('kry_ozel').addEventListener('input', function () {
+        const v = Math.max(0, parseFloat(this.value) || 0);
+        document.getElementById('kry_ozel_kr').textContent = v.toFixed(0);
+    });
+}
+
+function renderPaketler() {
+    const grid = document.getElementById('kry_paketler');
+    grid.innerHTML = PAKETLER.map((p, i) => `
+        <div class="paket" id="paket_${i}" onclick="secPaket(${i})">
+            <div class="kr">${p.kr} Kredi</div>
+            <div class="tl">${p.tl} TL</div>
+            ${p.bonus ? `<div class="bonus">${p.bonus}</div>` : ''}
+        </div>
+    `).join('');
+}
+
+function secPaket(i) {
+    document.querySelectorAll('.paket').forEach(el => el.classList.remove('selected'));
+    document.getElementById('paket_' + i).classList.add('selected');
+    seciliTl = PAKETLER[i].tl;
+    seciliKr = PAKETLER[i].kr;
+    document.getElementById('kry_ozel').value = '';
+    document.getElementById('kry_ozel_kr').textContent = '0';
+    guncellOzet();
+}
+
+function secOzelMiktar() {
+    const v = parseFloat(document.getElementById('kry_ozel').value) || 0;
+    if (v < 10) { alert('Minimum 10 TL girebilirsin.'); return; }
+    if (v > 9999) { alert('Maksimum 9999 TL girebilirsin.'); return; }
+    document.querySelectorAll('.paket').forEach(el => el.classList.remove('selected'));
+    seciliTl = v;
+    seciliKr = v; // 1 TL = 1 kredi (özel miktar için bonus yok)
+    guncellOzet();
+}
+
+function secYontem(y) {
+    seciliYontem = y;
+    document.querySelectorAll('.yontem').forEach(el => el.classList.remove('selected'));
+    document.getElementById('yontem_' + y).classList.add('selected');
+}
+
+function guncellOzet() {
+    if (seciliTl > 0) {
+        document.getElementById('kry_ozet_miktar').textContent = seciliTl.toFixed(2) + ' TL';
+        document.getElementById('kry_ozet_kredi').textContent = seciliKr + ' Kredi';
+        document.getElementById('kry_btn').disabled = false;
+    } else {
+        document.getElementById('kry_ozet_miktar').textContent = '—';
+        document.getElementById('kry_ozet_kredi').textContent = '—';
+        document.getElementById('kry_btn').disabled = true;
+    }
+}
+
+function kapataPaytrModal() {
+    document.getElementById('paytr_overlay').classList.remove('open');
+    document.getElementById('paytr-iframe-wrap').innerHTML = '<p style="padding:40px;text-align:center;color:var(--muted)">Ödeme sayfası yükleniyor...</p>';
+}
+
+// PayTR iframe'ini kapatma butonuna bağla
+document.querySelector('.paytr-close').onclick = kapataPaytrModal;
+
+async function baslatOdeme() {
+    if (seciliTl <= 0) { alert('Önce bir paket seç.'); return; }
+    const user = getCurrentUser();
+    if (!user) { location.href = 'login.html'; return; }
+    const u = withUserDefaults(user);
+
+    const btn = document.getElementById('kry_btn');
+    btn.disabled = true;
+    btn.textContent = 'Yükleniyor...';
+
+    try {
+        // merchant_oid formatı: "kullaniciadi-timestamp" (Worker bu formatı parse eder)
+        const merchantOid = `${u.username}-${Date.now()}`;
+
+        // PayTR iframe token almak için backend'e istek at
+        const res = await fetch(`${AUTH_API_BASE}/api/payment/paytr/create`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                username: u.username,
+                email: u.email,
+                amount: seciliTl,
+                kredi: seciliKr,
+                merchantOid,
+            }),
+        });
+        const data = await res.json();
+
+        if (!data.ok || !data.iframeToken) {
+            alert(data.error || 'Ödeme başlatılamadı.');
+            btn.disabled = false;
+            btn.textContent = 'Ödemeye Geç';
+            return;
+        }
+
+        // PayTR iframe'ini aç
+        const iframeUrl = `https://www.paytr.com/odeme/guvenli/${data.iframeToken}`;
+        document.getElementById('paytr-iframe-wrap').innerHTML = `<iframe src="${iframeUrl}" scrolling="no" allowfullscreen></iframe>`;
+        document.getElementById('paytr_overlay').classList.add('open');
+
+    } catch (e) {
+        alert('Sunucuya bağlanılamadı.');
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Ödemeye Geç';
+}
+
+// PayTR'den başarı mesajı gelince (iframe'den postMessage)
+window.addEventListener('message', function (e) {
+    if (e.data === 'paytr_success' || (typeof e.data === 'object' && e.data.status === 'success')) {
+        kapataPaytrModal();
+        // Worker'dan pending krediyi çek ve localStorage'a işle
+        const user = getCurrentUser();
+        if (!user) return;
+        const u = withUserDefaults(user);
+        fetch(`${AUTH_API_BASE}/api/payment/paytr/sync`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: u.username }),
+        }).then(r => r.json()).then(d => {
+            if (d.amount > 0) {
+                addKredi(d.amount);
+                document.getElementById('kry_balance').textContent =
+                    withUserDefaults(getCurrentUser()).kredi.toFixed(2) + ' kredi';
+                initNavbar();
+                alert(`✅ ${d.amount} TL kredi hesabına eklendi!`);
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>

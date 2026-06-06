@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-posta Doğrulama | MonsterMC</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/verify-register.css">
+</head>
+<body onload="initNavbar(); initVerifyRegisterPage();">
+
+<nav>
+    <h1>MonsterMC</h1>
+    <div class="nav-right">
+        <div class="nav-links">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="market.html">Mağaza</a>
+            <a href="forum.html">Yetkili Başvuru</a>
+            <a href="updates.html">Güncellemeler</a>
+            <a href="support.html">Destek</a>
+            <a href="applications.html" data-perm="applications:manage" style="display:none">Başvurular</a>
+        </div>
+        <div id="nav-auth"></div>
+    </div>
+</nav>
+
+<main class="vr-wrap">
+    <section class="vr-card">
+        <h2>E-posta Doğrulama</h2>
+        <p class="vr-sub">Kod şu adrese gönderiliyor: <b id="vr-email">-</b></p>
+
+        <label for="vr-code">6 Haneli Kod</label>
+        <input id="vr-code" class="vr-input" maxlength="6" placeholder="000000">
+
+        <div class="vr-timers">
+            <div>Kod geçerlilik süresi: <b id="vr-expire">10:00</b></div>
+            <div>Tekrar gönder: <b id="vr-resend">02:00</b></div>
+        </div>
+
+        <button type="button" class="vr-btn" id="vr-verify-btn">Doğrula ve Kaydı Tamamla</button>
+        <button type="button" class="vr-btn ghost" id="vr-resend-btn" disabled>Kodu Tekrar Gönder</button>
+        <button type="button" class="vr-btn ghost" id="vr-back-btn">Kayıta Geri Dön</button>
+        <div id="vr-msg" class="vr-msg"></div>
+    </section>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/verify-register.js"></script>
+</body>
+</html>
+

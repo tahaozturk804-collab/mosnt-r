@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Market - MonsterMC</title>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<style>
+
+.market-header{
+    padding:40px;
+    text-align:center;
+}
+
+.market-header h1{
+    font-size:35px;
+}
+
+.market-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    padding:40px;
+}
+
+.product{
+    background:rgba(20,20,30,0.9);
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(138,43,226,0.4);
+}
+
+.product:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px #8a2be2;
+}
+
+.product h3{
+    margin-bottom:10px;
+}
+
+.price{
+    color:#ff6a00;
+    font-size:20px;
+    margin:10px 0;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 40px;
+}
+
+.kredi{
+    background:#111;
+    padding:10px 20px;
+    border-radius:20px;
+}
+
+.btn{
+    background:linear-gradient(45deg,#8a2be2,#ff6a00);
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+}
+
+.market-cat-head{
+    grid-column:1/-1;
+    font-size:22px;
+    margin:24px 0 8px;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(138,43,226,.35);
+}
+
+</style>
+
+</head>
+<body onload="protect(); initNavbar(); loadMarketTopbar(); initMarketCatalog();">
+<nav>
+    <h1>MonsterMC</h1>
+<div class="nav-right">
+<div class="nav-links">
+<a href="index.html">Ana Sayfa</a>
+<a href="market.html">Mağaza</a>
+<a href="forum.html">Yetkili Başvuru</a>
+<a href="updates.html">Güncellemeler</a>
+<a href="support.html">Destek</a>
+<a href="applications.html" data-perm="applications:manage" style="display:none">Başvurular</a>
+</div>
+<div id="nav-auth"></div>
+</div>
+</nav>
+
+<div class="topbar">
+    <h2>MONSTER MC MARKET</h2>
+    <div class="kredi">
+        💰 <span id="p_kredi">0</span> Kredi
+    </div>
+</div>
+
+<div class="market-header">
+    <h1>Mağaza</h1>
+    <p>VIP ve özel ürünleri satın al</p>
+</div>
+
+<div class="market-grid" id="market-grid"></div>
+
+<script src="assets/js/app.js"></script>
+<script>
+function initMarketCatalog(){
+    ensureStoreSeed();
+    const root = document.getElementById("market-grid");
+    if(!root) return;
+    const cats = getStoreCategories().slice().sort((a, b) => (b.priority || 0) - (a.priority || 0));
+    const prods = getStoreProducts().filter(p => p.showInStore !== false);
+    const byCat = {};
+    prods.forEach(p => {
+        const k = p.categoryId || "_na";
+        if(!byCat[k]) byCat[k] = [];
+        byCat[k].push(p);
+    });
+    function catVisible(c){ return c.visible !== false; }
+    function esc(s){
+        return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+    let html = "";
+    const tops = cats.filter(c => !c.parentId && catVisible(c));
+    function renderProductCard(p){
+        const unit = getStoreProductUnitPrice(p);
+        const label = storeFormatMoney(unit);
+        const days = Number(p.subscriptionDays) || 0;
+        return `
+        <div class="product">
+            ${p.image ? `<img src="${esc(p.image)}" alt="" style="max-width:100%;max-height:100px;border-radius:8px;margin-bottom:10px;object-fit:cover">` : ""}
+            <h3>${esc(p.name)}</h3>
+            <p>${esc((p.details || "").slice(0, 120))}${(p.details || "").length > 120 ? "…" : ""}</p>
+            <div class="price">${esc(label)}</div>
+            <button class="btn" type="button" data-buy="${esc(p.id)}">Sepete Ekle</button>
+        </div>`;
+    }
+    tops.forEach(c => {
+        const list = byCat[c.id] || [];
+        const kids = cats.filter(x => x.parentId === c.id && catVisible(x));
+        if(!list.length && !kids.length) return;
+        html += `<h2 class="market-cat-head">${esc(c.name)}</h2>`;
+        list.slice().sort((a, b) => (b.priority || 0) - (a.priority || 0)).forEach(p => {
+            html += renderProductCard(p);
+        });
+        kids.forEach(sub => {
+            const subList = byCat[sub.id] || [];
+            if(!subList.length) return;
+            html += `<h3 class="market-cat-head" style="font-size:17px;opacity:.9">${esc(sub.name)}</h3>`;
+            subList.slice().sort((a, b) => (b.priority || 0) - (a.priority || 0)).forEach(p => {
+                html += renderProductCard(p);
+            });
+        });
+    });
+    const loose = byCat["_na"] || [];
+    if(loose.length){
+        html += `<h2 class="market-cat-head">Diğer</h2>`;
+        loose.forEach(p => { html += renderProductCard(p); });
+    }
+    if(!html){
+        html = `<p style="grid-column:1/-1;text-align:center;color:#aab3d0;padding:40px">Henüz vitrin ürünü yok. Kurucu panelinden ürün ekleyebilirsin.</p>`;
+    }
+    root.innerHTML = html;
+    root.querySelectorAll("[data-buy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-buy");
+            const p = getStoreProducts().find(x => x.id === id);
+            if(!p) return;
+            const cu = getCurrentUser();
+            if(p.requiredProductId && cu && typeof storeUserOwnsProduct === "function" && !storeUserOwnsProduct(cu.username, p.requiredProductId)){
+                alert("Bu ürün için önce gereken diğer ürünü satın almalısın.");
+                return;
+            }
+            const price = getStoreProductUnitPrice(p);
+            const days = Number(p.subscriptionDays) || 0;
+            addToCart(p.name, price, days, { productId: p.id, roleToGive: p.roleToGive || "" });
+            location.href = "cart.html";
+        });
+    });
+}
+</script>
+
+</body>
+</html>

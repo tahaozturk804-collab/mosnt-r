@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil - MonsterMC</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body onload="protect(); initNavbar(); initProfilePage();">
+
+<nav>
+    <h2>MONSTER<span>MC</span></h2>
+    <div class="nav-right">
+        <div class="nav-links">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="market.html">Mağaza</a>
+        <a href="forum.html">Yetkili Başvuru</a>
+        <a href="updates.html">Güncellemeler</a>
+        <a href="support.html">Destek</a>
+        <a href="applications.html" data-perm="applications:manage" style="display:none">Başvurular</a>
+        </div>
+        <div id="nav-auth"></div>
+    </div>
+</nav>
+
+<main id="profile-page" class="profile-wrap">
+    <aside class="profile-card">
+        <div class="profile-user">
+            <img src="assets/img/alex-avatar.png" alt="avatar">
+            <div class="name" id="profile_avatar_name">-</div>
+            <div class="role" id="profile_avatar_role">-</div>
+        </div>
+
+        <div class="profile-nav-title">Hesabım</div>
+        <div class="profile-nav">
+            <button data-tab="profile">Profil</button>
+            <button data-tab="orders">Siparişler</button>
+            <button data-tab="subscriptions">Abonelikler</button>
+            <button data-tab="applications">Başvurular</button>
+            <button data-tab="balance">Kredi Geçmişi</button>
+            <button data-tab="gift-code">Hediye kodu</button>
+            <button type="button" onclick="location.href='cart.html'">Sepet</button>
+            <button data-tab="chest">Sandık</button>
+            <button type="button" onclick="location.href='kredi-yukle.html'">💳 Kredi Yükle</button>
+        </div>
+    </aside>
+
+    <section class="profile-main" id="profile-content"></section>
+</main>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

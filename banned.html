@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erişim engellendi · MonsterMC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+    font-family:"Outfit",system-ui,sans-serif;
+    background:radial-gradient(1200px 600px at 10% -10%,#1f2ccf33,transparent),
+               radial-gradient(900px 500px at 110% 20%,#ff3d0030,transparent),
+               #07070d;
+    color:#e9ecff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+.grid{
+    position:fixed;
+    inset:-40vh -40vw;
+    background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:48px 48px;
+    transform:rotate(-6deg);
+    animation:scroll 38s linear infinite;
+    opacity:.35;
+    pointer-events:none;
+}
+@keyframes scroll{
+    from{transform:rotate(-6deg) translateY(0)}
+    to{transform:rotate(-6deg) translateY(-48px)}
+}
+
+.card-wrap{
+    position:relative;
+    width:min(520px,calc(100% - 32px));
+    padding:3px;
+    border-radius:20px;
+    background:linear-gradient(120deg,#3b5cff,#8b5dff 40%,#ff5a36 82%);
+    animation:hue 8s ease-in-out infinite alternate;
+    box-shadow:0 28px 80px #000000a0,0 0 0 1px #ffffff10 inset;
+}
+@keyframes hue{
+    from{filter:hue-rotate(-8deg) saturate(1.05)}
+    to{filter:hue-rotate(18deg) saturate(1.25)}
+}
+
+.card{
+    border-radius:17px;
+    background:linear-gradient(160deg,#0e1020f2,#0a0b12f0);
+    padding:40px 34px 34px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+.card::after{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    background:radial-gradient(600px 220px at 50% -30%,#5b7cff24,transparent 60%);
+    pointer-events:none;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:#9aa4ff;
+    background:#141832cc;
+    border:1px solid #2f3b8f88;
+    padding:8px 14px;
+    border-radius:999px;
+}
+
+.icon{
+    margin:22px auto 10px;
+    width:92px;height:92px;
+    border-radius:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at 30% 20%,#3d55ff,#14183a);
+    border:1px solid #5466ff66;
+    box-shadow:0 22px 50px #000000b0,inset 0 0 0 1px #ffffff22;
+}
+.icon svg{width:52px;height:52px}
+
+h1{
+    font-weight:800;
+    letter-spacing:.04em;
+    font-size:clamp(26px,4vw,34px);
+    margin:14px 0 8px;
+    text-shadow:0 0 30px #5b73ff59;
+}
+
+.glitch{
+    position:relative;
+    display:inline-block;
+}
+.glitch::before,.glitch::after{
+    content:attr(data-text);
+    position:absolute;
+    inset:0;
+    opacity:.82;
+}
+.glitch::before{
+    animation:skew1 2.4s infinite ease-in-out;
+    color:#7aa0ff;
+    clip-path:inset(0 0 55% 0);
+    transform:translate(-2px,0);
+}
+.glitch::after{
+    animation:skew2 2.2s infinite ease-in-out;
+    color:#ff7a45;
+    clip-path:inset(45% 0 0 0);
+    transform:translate(2px,0);
+}
+@keyframes skew1{
+    0%,100%{transform:translate(-2px,0)}
+    50%{transform:translate(2px,-1px)}
+}
+@keyframes skew2{
+    0%,100%{transform:translate(2px,0)}
+    50%{transform:translate(-3px,1px)}
+}
+
+p{
+    color:#aab3d9;
+    line-height:1.55;
+    max-width:36ch;
+    margin:12px auto 22px;
+    font-size:15px;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+}
+.actions a,.actions button{
+    font-family:inherit;
+    font-weight:600;
+    font-size:14px;
+    border-radius:12px;
+    padding:11px 18px;
+    text-decoration:none;
+    cursor:pointer;
+    border:none;
+}
+a.outline{
+    background:transparent;
+    color:#c8d2ff;
+    border:1px solid #39407aaa;
+}
+a.primary{
+    background:linear-gradient(135deg,#3d53ff,#6b5bff);
+    color:#fff;
+    box-shadow:0 14px 30px #2c3dcf55;
+}
+a.primary:hover,.a.primary:hover{
+    transform:translateY(-1px);
+}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<div class="card-wrap">
+    <div class="card">
+        <div class="badge">Güvenlik · MONSTERMC</div>
+        <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l7 4v5c0 5-3 9-7 10-4-1-7-5-7-10V7l7-4z" stroke="white" stroke-width="1.6" opacity=".25"/>
+                <path d="M9 12h6M12 9v6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h1><span class="glitch" data-text="Engellendiniz">Engellendiniz</span></h1>
+        <p>Hesabınız topluluk kurallarını ihlal ettiği veya güvenlik nedeniyle yöneticiler tarafından engellendiği için panele erişemezsiniz.</p>
+        <div class="actions">
+            <a class="outline" href="index.html">Siteye dönmeyi dene</a>
+            <a class="primary" href="login.html">Oturumu kapat ve çıkış</a>
+        </div>
+    </div>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+localStorage.removeItem("monstermc_current");
+</script>
+</body>
+</html>

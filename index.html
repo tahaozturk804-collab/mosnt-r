@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonsterMC</title>
+
+<link rel="stylesheet" href="assets/css/style.css">
+
+<style>
+
+/* EXTRA BÜYÜK TASARIM */
+
+.stats {
+    display:flex;
+    justify-content:space-around;
+    padding:40px;
+}
+
+.stat-box {
+    text-align:center;
+}
+
+.stat-box h2 {
+    font-size:30px;
+    color:#ff6a00;
+}
+
+/* FEATURES */
+.features {
+    padding:60px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.feature-box {
+    background:rgba(20,20,30,0.8);
+    padding:25px;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.feature-box:hover {
+    transform:translateY(-10px);
+    box-shadow:0 0 25px #8a2be2;
+}
+
+/* NEWS CARD */
+.news-card {
+    background:rgba(20,20,30,0.8);
+    padding:20px;
+    border-radius:15px;
+}
+
+/* CTA */
+.cta {
+    text-align:center;
+    padding:80px;
+}
+
+.cta h2 {
+    font-size:35px;
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+<h2>MONSTER<span>MC</span></h2>
+<div class="nav-right">
+<div class="nav-links">
+<a href="index.html">Ana Sayfa</a>
+<a href="market.html">Mağaza</a>
+<a href="forum.html">Yetkili Başvuru</a>
+<a href="updates.html">Güncellemeler</a>
+<a href="support.html">Destek</a>
+<a href="applications.html" data-perm="applications:manage" style="display:none">Başvurular</a>
+</div>
+<div id="nav-auth"></div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-left">
+<h1>1 Numaralı Minecraft Sunucusu</h1>
+<p>MonsterMC ile eğlenceye başla</p>
+
+<button class="btn play">Şimdi Oyna</button>
+<button class="btn register">Kayıt Ol</button>
+
+<div class="info-box">
+<div>
+<b>Sunucu Aktif</b>
+<p>Lag yok, yüksek performans</p>
+</div>
+<div class="ip">play.monstermc.net</div>
+</div>
+</div>
+</section>
+
+<!-- İSTATİSTİK -->
+<section class="stats">
+
+<div class="stat-box">
+<h2>1500+</h2>
+<p>Oyuncu</p>
+</div>
+
+<div class="stat-box">
+<h2>99%</h2>
+<p>Uptime</p>
+</div>
+
+<div class="stat-box">
+<h2>24/7</h2>
+<p>Aktif</p>
+</div>
+
+</section>
+
+<!-- ÖZELLİKLER -->
+<section class="features">
+
+<div class="feature-box">
+<h3>⚡ Ultra Performans</h3>
+<p>En hızlı sunucu deneyimi</p>
+</div>
+
+<div class="feature-box">
+<h3>💰 Market Sistemi</h3>
+<p>VIP ve kredi sistemi</p>
+</div>
+
+<div class="feature-box">
+<h3>🛡️ Anti Cheat</h3>
+<p>Adil oyun</p>
+</div>
+
+<div class="feature-box">
+<h3>🎮 Modlar</h3>
+<p>BoxPvP, SMP ve daha fazlası</p>
+</div>
+
+</section>
+
+<!-- HABERLER -->
+<section class="section">
+
+<h2>Haberler</h2>
+
+<div class="grid">
+
+<div class="news-card">
+<h3>Yeni Sezon</h3>
+<p>Reset geldi!</p>
+</div>
+
+<div class="news-card">
+<h3>İndirim</h3>
+<p>%25 indirim başladı</p>
+</div>
+
+<div class="news-card">
+<h3>Etkinlikler</h3>
+<p>Her hafta sonu ödüllü minigame ve boss gecesi</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<h2>Hemen Katıl!</h2>
+<p>Arkadaşlarınla oyna</p>
+<button class="btn play">Katıl</button>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-box">
+<h3>Hakkımızda</h3>
+<p>Kaliteli ekip ile hizmet</p>
+</div>
+
+<div class="footer-box">
+<h3>Hızlı Erişim</h3>
+<a href="#">Ana Sayfa</a>
+<a href="market.html">Mağaza</a>
+</div>
+
+<div class="footer-box">
+<h3>Sosyal</h3>
+<a href="#">Discord</a>
+<a href="#">YouTube</a>
+</div>
+
+<div class="footer-box">
+<h3>Bağlantılar</h3>
+<a href="#">Gizlilik</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© MonsterMC
+</div>
+
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script>
+
+// sayaç animasyon
+let stats = document.querySelectorAll(".stat-box h2");
+
+stats.forEach(stat=>{
+let target = parseInt(stat.innerText);
+let count = 0;
+
+let interval = setInterval(()=>{
+count+=10;
+stat.innerText = count;
+
+if(count >= target){
+stat.innerText = target;
+clearInterval(interval);
+}
+},10);
+
+});
+
+initNavbar();
+</script>
+
+</body>
+</html>

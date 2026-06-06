@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sepet | MonsterMC</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/cart.css">
+</head>
+<body onload="protect(); initNavbar(); initCartPage();">
+
+<nav>
+<h2>MONSTER<span>MC</span></h2>
+<div class="nav-right">
+<div class="nav-links">
+<a href="index.html">Ana Sayfa</a>
+<a href="market.html">Mağaza</a>
+<a href="forum.html">Yetkili Başvuru</a>
+<a href="updates.html">Güncellemeler</a>
+<a href="support.html">Destek</a>
+<a href="applications.html" data-perm="applications:manage" style="display:none">Başvurular</a>
+</div>
+<div id="nav-auth"></div>
+</div>
+</nav>
+
+<main class="cart-wrap" id="cart-root"></main>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>
+

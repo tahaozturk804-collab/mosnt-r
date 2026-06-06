@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Güncellemeler | MonsterMC</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+main.up-wrap{
+    margin-top:95px;
+    padding:0 30px 40px;
+    max-width:1100px;
+}
+.up-card{
+    background:rgba(20,20,30,0.86);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:26px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+}
+.up-card h1{font-size:26px;margin:0 0 10px;}
+.up-card p{color:#b9c0d7;line-height:1.6;margin:0;}
+.up-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:11px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    color:#bfe7cf;
+    background:rgba(46,214,139,0.12);
+    border:1px solid rgba(46,214,139,0.38);
+    border-radius:999px;
+    padding:7px 12px;
+    margin-bottom:14px;
+}
+.up-log{
+    list-style:none;
+    padding:0;
+    margin:18px 0 0;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+.up-log li{
+    border-left:3px solid rgba(124,92,247,0.55);
+    padding:0 0 0 16px;
+    margin:0;
+}
+.up-log time{
+    display:block;
+    font-size:12px;
+    color:#8b93a8;
+    margin-bottom:4px;
+    letter-spacing:.02em;
+}
+.up-log strong{
+    display:block;
+    font-size:16px;
+    color:#eef1ff;
+    margin-bottom:6px;
+    font-weight:700;
+}
+.up-log p{
+    margin:0;
+    font-size:14px;
+    line-height:1.65;
+}
+.up-log code{
+    font-family:ui-monospace,monospace;
+    font-size:12px;
+    background:rgba(0,0,0,0.28);
+    padding:2px 6px;
+    border-radius:6px;
+}
+.up-cover{
+    margin:12px 0 10px;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.1);
+    max-height:320px;
+}
+.up-cover img{display:block;width:100%;height:auto;object-fit:cover;vertical-align:top;}
+.up-body{
+    margin:10px 0 0;
+    font-size:14px;
+    line-height:1.65;
+    color:#d4dae8;
+}
+.up-body p:first-child{margin-top:0;}
+</style>
+</head>
+<body onload="initNavbar();">
+
+<nav>
+<h2>MONSTER<span>MC</span></h2>
+<div class="nav-right">
+<div class="nav-links">
+<a href="index.html">Ana Sayfa</a>
+<a href="market.html">Mağaza</a>
+<a href="forum.html">Yetkili Başvuru</a>
+<a href="updates.html">Güncellemeler</a>
+<a href="support.html">Destek</a>
+<a href="applications.html" data-perm="applications:manage" style="display:none">Başvurular</a>
+</div>
+<div id="nav-auth"></div>
+</div>
+</nav>
+
+<main class="up-wrap">
+    <section class="up-card">
+        <div class="up-badge">Aktif sürüm</div>
+        <h1>Güncellemeler</h1>
+        <p>MonsterMC web ve mağaza deneyimi için son değişiklikler burada yer alır.</p>
+        <ul class="up-log" id="up-articles"></ul>
+    </section>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script>
+initNavbar();
+(function(){
+    ensureDefaultNewsArticles();
+    const ul = document.getElementById("up-articles");
+    if(!ul) return;
+    const articles = getNewsArticles().slice().sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+    if(articles.length === 0){
+        ul.innerHTML = "<li><p class=\"up-body\" style=\"color:#8b93a8\">Henüz haber yok.</p></li>";
+        return;
+    }
+    ul.innerHTML = articles.map(a => {
+        const safeTitle = String(a.title || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const when = a.dateLabel || (a.createdAt ? new Date(a.createdAt).toLocaleString("tr-TR") : "—");
+        const iso = a.createdAt ? new Date(a.createdAt).toISOString().slice(0, 10) : "";
+        const cover = a.image ? `<div class="up-cover"><img src="${String(a.image).replace(/"/g, "&quot;")}" alt=""></div>` : "";
+        const body = a.body ? `<div class="up-body">${a.body}</div>` : "";
+        return `<li id="n-${String(a.id).replace(/"/g, "")}">
+            <time datetime="${iso}">${when.replace(/</g, "&lt;")}</time>
+            <strong>${safeTitle}</strong>
+            ${cover}
+            ${body}
+        </li>`;
+    }).join("");
+    const h = location.hash.replace(/^#/, "");
+    if(/^n-/.test(h)){
+        requestAnimationFrame(() => {
+            const el = document.getElementById(h);
+            if(el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    }
+})();
+</script>
+</body>
+</html>
+

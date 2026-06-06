@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yetkili Başvuru | MonsterMC</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/forum-app.css">
+</head>
+<body class="forum-page-body" onload="protect();">
+<nav>
+    <h2>MONSTER<span>MC</span></h2>
+    <div class="nav-right">
+        <div class="nav-links">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="market.html">Mağaza</a>
+            <a href="forum.html" class="active">Yetkili Başvuru</a>
+            <a href="updates.html">Güncellemeler</a>
+            <a href="support.html">Destek</a>
+            <a href="applications.html" data-perm="applications:manage" style="display:none">Başvurular</a>
+        </div>
+        <div id="nav-auth"></div>
+    </div>
+</nav>
+
+<div class="forum-app" id="forum-root">
+    <div class="forum-inner">
+        <header class="forum-hero">
+            <span class="eyebrow">Yetkili kadro</span>
+            <h1>MonsterMC Yetkili Başvuruları</h1>
+            <p>Önce geçmiş başvurularını görürsün. Yeni başvuru yapmak için aşağıdaki butona basıp tür seçimini açabilirsin.</p>
+        </header>
+
+        <section class="forum-list-panel" id="forum-list-panel">
+            <div class="fl-head">
+                <h2>Başvurularım</h2>
+                <button type="button" class="btn-submit fl-btn" id="forum-open-new">Başvuru Yap</button>
+            </div>
+            <div class="fl-table-wrap">
+                <table class="fl-table">
+                    <thead>
+                        <tr>
+                            <th>#ID</th>
+                            <th>Tür</th>
+                            <th>Tarih</th>
+                            <th>Durum</th>
+                            <th style="text-align:right">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="forum-app-rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="choice-grid" id="choice-grid" style="display:none">
+            <button type="button" class="choice-card rehber" data-kind="rehber" aria-label="AAC Rehber başvurusu">
+                <div class="choice-card-inner">
+                    <span class="cc-sheen"></span>
+                    <div class="cc-icon rehber" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            <path d="M8 7h8M8 11h6"/>
+                        </svg>
+                    </div>
+                    <h2>Rehber</h2>
+                    <p class="desc">Topluluğa rehberlik, yardım ve sunucu kültürünü anlatma odaklı rol. Sohbet, etkinlik ve yeni oyuncu yönlendirmesinde öne çıkarsın.</p>
+                </div>
+            </button>
+
+            <button type="button" class="choice-card aac" data-kind="aac" aria-label="AAC başvurusu">
+                <div class="choice-card-inner">
+                    <span class="cc-sheen"></span>
+                    <div class="cc-icon aac" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h2>AAC</h2>
+                    <p class="desc">Güvenlik, kurallar ve sunucu içi disiplin hattı. Bu yol ek sorular ve bilgi beklentisiyle uzun; dürüst ve detaylı yanıt ver.</p>
+                </div>
+            </button>
+        </div>
+
+        <div class="forum-form-wrap" id="forum-form-wrap">
+            <div class="forum-form-panel">
+                <div class="form-head">
+                    <h2 id="forum-form-title">Başvuru</h2>
+                    <button type="button" class="btn-back" id="forum-btn-back">← Tür Seçimine Dön</button>
+                </div>
+                <form id="forum-form-el" novalidate>
+                    <div id="forum-form-fields"></div>
+                    <button type="submit" class="btn-submit">Başvuruyu Gönder</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="success-overlay" id="forum-success" role="alertdialog" aria-modal="true" aria-labelledby="forum-suc-title">
+    <div class="success-box">
+        <div class="check" aria-hidden="true">✓</div>
+        <h3 id="forum-suc-title">Başvurun Alındı</h3>
+        <p>Ekibimiz yanıtlarını inceleyecek. Uygun görüldüğünde Discord veya siteden dönüş yapılır. Sabrın için teşekkürler.</p>
+        <button type="button" class="btn-back" id="forum-success-close">Kapat</button>
+    </div>
+</div>
+
+<script src="assets/js/app.js"></script>
+<script src="assets/js/forum-app.js"></script>
+<script>
+initNavbar();
+initForumApp();
+</script>
+</body>
+</html>

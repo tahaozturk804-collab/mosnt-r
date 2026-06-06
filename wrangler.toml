@@ -1,0 +1,13 @@
+name               = "monstermc-worker"
+main               = "worker/index.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+PAYTR_MERCHANT_ID   = "PAYTR_ID_BURAYA"
+PAYTR_MERCHANT_KEY  = "PAYTR_KEY_BURAYA"
+PAYTR_MERCHANT_SALT = "PAYTR_SALT_BURAYA"
+RESEND_API_KEY      = "re_LZoRmSGH_2uis9iNrCTrYpSjbnTLtDRZp"
+
+[[kv_namespaces]]
+binding = "OTP_KV"
+id      = "e4ce6214ebc4489ebe7b518038b12482"
