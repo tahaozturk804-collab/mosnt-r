@@ -10,7 +10,7 @@ const SUPPORT_MODULE_SETTINGS_KEY = "monstermc_support_module_settings";
 const SUPPORT_QUICK_REPLIES_KEY = "monstermc_support_quick_replies";
 const NEWS_KEY = "monstermc_news_articles";
 const ADMIN_AUDIT_KEY = "monstermc_admin_audit_log";
-const AUTH_API_BASE = "https://monster.tahaozturk804.workers.dev";
+const AUTH_API_BASE = "https://monstermcc.tahaozturk804.workers.dev";
 const PENDING_REGISTER_KEY = "monstermc_pending_register";
 
 let _registerVerifiedEmail = "";
